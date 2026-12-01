@@ -1,0 +1,53 @@
+name: lamelle package
+description: >-
+  Builds lamelle's browser package (lamelle-wasm) from AzAvalon/lamelle at the commit named in
+  .lamelle-ref, into .lamelle/ (package.json's "lamelle": "link:.lamelle"). Temporary: once
+  lamelle is on npm, package.json depends on its version and this action goes.
+runs:
+  using: composite
+  steps:
+    - name: lamelle commit
+      id: ref
+      shell: bash
+      run: |
+        sha=$(head -n 1 .lamelle-ref)
+        [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::.lamelle-ref: not a commit SHA"; exit 1; }
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: AzAvalon/lamelle
+        ref: ${{ steps.ref.outputs.sha }}
+        path: .lamelle-src
+        persist-credentials: false
+    # the Rust toolchain of lamelle's rust-toolchain.toml, and the WebAssembly target
+    - name: Rust
+      shell: bash
+      working-directory: .lamelle-src
+      run: rustup target add wasm32-unknown-unknown
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      with:
+        workspaces: .lamelle-src
+        key: lamelle-wasm
+        save-if: ${{ github.event_name != 'pull_request' }}
+    # wasm-bindgen's CLI must be the version of lamelle's Cargo.lock
+    - name: wasm-bindgen version
+      id: bindgen
+      shell: bash
+      working-directory: .lamelle-src
+      run: |
+        v=$(cargo metadata --format-version 1 --locked \
+          | jq -r '.packages[] | select(.name == "wasm-bindgen") | .version')
+        echo "version=$v" >> "$GITHUB_OUTPUT"
+    - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      with:
+        tool: wasm-bindgen@${{ steps.bindgen.outputs.version }},cargo-about@0.9.3
+    # Zstandard (C) is built for wasm32 with clang
+    - name: clang
+      shell: bash
+      run: command -v clang || { sudo apt-get update && sudo apt-get install -y --no-install-recommends clang; }
+    - name: Build and pack
+      shell: bash
+      working-directory: .lamelle-src
+      run: |
+        make wasm
+        node lamelle-wasm/npm/pack.mjs --out "$GITHUB_WORKSPACE/.lamelle"

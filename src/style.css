@@ -1,0 +1,116 @@
+/* The page's theme: colours, fonts, sizes. Components use these variables, never raw colours. */
+@import "@fontsource-variable/funnel-sans";
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+  /* palette */
+  --purple-600: #3e2e8e;
+  --purple-700: #1a094e;
+  --lilac-50: #f6f6fb;
+  --lilac-100: #ececf7;
+  --lilac-200: #d9daec;
+  --lilac-300: #b4b5db;
+  --lilac-500: #7477b8;
+  --coral-500: #ff5a60;
+  --coral-700: #c63c42;
+  --neutral-100: #f4f3f6;
+  --neutral-500: #74758f;
+  --neutral-600: #5c5d75;
+  --neutral-900: #222222;
+
+  /* roles */
+  --bg-page: #ecebf5;
+  --bg-canvas: var(--neutral-100);
+  --bg-surface: #ffffff;
+  --bg-muted: var(--lilac-100);
+  --bg-subtle: var(--lilac-50);
+  --bg-overlay: rgb(255 255 255 / 92%);
+  --fg: var(--neutral-900);
+  --fg-muted: var(--neutral-600);
+  --fg-subtle: var(--neutral-500);
+  --fg-error: var(--coral-700);
+  --border: var(--lilac-200);
+  --border-emphasized: var(--lilac-300);
+  --row-divider: #f0eff5;
+  --accent: var(--purple-700);
+  --primary: var(--purple-600);
+
+  --font-sans: "Funnel Sans Variable", Helvetica, Arial, sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Sans Variable", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, "Liberation Mono",
+    monospace;
+
+  --radius-xs: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-card: 14px;
+  --shadow-sm: 0 2px 4px rgb(24 24 27 / 10%), 0 0 1px rgb(24 24 27 / 30%);
+  --shadow-md: 0 4px 8px rgb(24 24 27 / 10%), 0 0 1px rgb(24 24 27 / 30%);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 200ms;
+
+  font-family: var(--font-sans);
+  font-feature-settings:
+    "liga" 0,
+    "calt" 1;
+  color: var(--fg);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* a panel's card and its title ("PROPERTIES 26") */
+.card {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+}
+.card-title {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.card-title .count {
+  color: var(--fg-subtle);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+  }
+}

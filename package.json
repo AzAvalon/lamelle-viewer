@@ -1,0 +1,53 @@
+{
+  "name": "lamelle-viewer",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Whole-slide image viewer in the browser: Vue, deck.gl and lamelle (WebAssembly)",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.28.12",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "lamelle:local": "node scripts/lamelle-local.mjs"
+  },
+  "dependencies": {
+    "@deck.gl/core": "~9.4.1",
+    "@deck.gl/extensions": "~9.4.1",
+    "@deck.gl/geo-layers": "~9.4.1",
+    "@deck.gl/layers": "~9.4.1",
+    "@deck.gl/mesh-layers": "~9.4.1",
+    "@fontsource-variable/funnel-display": "^5.3.0",
+    "@fontsource-variable/funnel-sans": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@loaders.gl/core": "^4.4.3",
+    "@luma.gl/core": "~9.4.0",
+    "@luma.gl/engine": "~9.4.0",
+    "lamelle": "link:.lamelle",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.12.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.14"
+  }
+}

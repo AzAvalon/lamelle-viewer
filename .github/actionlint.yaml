@@ -1,0 +1,11 @@
+# actionlint 1.7.12 does not know the Ubuntu 26.04 GitHub-hosted labels yet.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
+    - ubuntu-26.04-arm
+# nor GitHub's self-repository syntax (`uses: $/...`, July 2026), which zizmor asks for: an action
+# of this repository at the workflow's own commit, never one a step put in the workspace
+paths:
+  .github/workflows/**/*.yml:
+    ignore:
+      - 'specifying action "\$/\.github/actions/[a-z-]+" in invalid format'

@@ -4,10 +4,9 @@
 import { Deck, OrthographicView, type OrthographicViewState } from "@deck.gl/core";
 import { TileLayer } from "@deck.gl/geo-layers";
 import { BitmapLayer } from "@deck.gl/layers";
-import type { Slide } from "lamelle";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { fitZoom, tileBounds, tileRef, topLevel } from "../lib/deepzoom";
-import { isAbort } from "../lib/slide";
+import { isAbort, type OpenSlide } from "../lib/slide";
 
 export interface View {
   target: [number, number];
@@ -16,14 +15,14 @@ export interface View {
   height: number;
 }
 
-const props = defineProps<{ slide: Slide }>();
+const props = defineProps<{ slide: OpenSlide }>();
 const emit = defineEmits<{ view: [View]; tileError: [unknown] }>();
 
 const container = ref<HTMLDivElement>();
 let deck: Deck<OrthographicView> | null = null;
 let view: View = { target: [0, 0], zoom: 0, width: 0, height: 0 };
 
-function slideLayer(slide: Slide): TileLayer<ImageBitmap | null> {
+function slideLayer(slide: OpenSlide): TileLayer<ImageBitmap | null> {
   const dz = slide.deepZoom;
   const [width, height] = dz.levels[topLevel(dz)];
   return new TileLayer<ImageBitmap | null>({
@@ -43,7 +42,7 @@ function slideLayer(slide: Slide): TileLayer<ImageBitmap | null> {
       if (!at) return null;
       try {
         // deck.gl aborts the signal when it no longer needs the tile: lamelle drops the read
-        const { image } = await slide.tile(at.level, at.col, at.row, { signal });
+        const image = await dz.tile(at.level, at.col, at.row, { signal });
         if (signal?.aborted) {
           image.close();
           return null;
@@ -71,7 +70,7 @@ function slideLayer(slide: Slide): TileLayer<ImageBitmap | null> {
   });
 }
 
-function fit(slide: Slide): OrthographicViewState {
+function fit(slide: OpenSlide): OrthographicViewState {
   const dz = slide.deepZoom;
   const [width, height] = dz.levels[topLevel(dz)];
   const el = container.value;
@@ -96,7 +95,7 @@ function report(state: OrthographicViewState): void {
   emit("view", view);
 }
 
-function show(slide: Slide): void {
+function show(slide: OpenSlide): void {
   const state = fit(slide);
   deck?.setProps({ initialViewState: state, layers: [slideLayer(slide)] });
   report(state);

@@ -1,20 +1,48 @@
-// lamelle in the page: settings, opening a slide from files, a URL or a manifest.
+// lamelle in the page: one engine (its workers), opening a slide from files, a URL or a
+// manifest, with its Deep Zoom pyramid.
 
-import { configure, openSlide, type ManifestEntry, type Slide, type Source } from "lamelle";
+import { createEngine, type DeepZoom, type Engine, type Slide, type Source } from "lamelle";
 
-let configured = false;
+/** A file of a manifest: its URL. */
+export type ManifestEntry = string | { url: string };
 
-/** lamelle's settings, once, before the first open: its defaults (workers from cores, memory from the device's). */
-function setup(): void {
-  if (configured) return;
-  configure({});
-  configured = true;
+/** An open slide and its Deep Zoom pyramid, as the viewer shows them. */
+export interface OpenSlide {
+  slide: Slide;
+  deepZoom: DeepZoom;
+  /** OpenSlide's vendor name (`aperio`, `mirax`...), else lamelle's flavour. */
+  format: string;
+  /** The workers reading it. */
+  workers: number;
+  close(): void;
 }
 
-/** Opens a slide; `signal` cancels the open. */
-export function open(source: Source, signal?: AbortSignal): Promise<Slide> {
-  setup();
-  return openSlide(source, { signal });
+let engine: Promise<Engine> | null = null;
+
+/** lamelle's engine, started once: its defaults (workers from cores, memory from the device's). */
+function setup(): Promise<Engine> {
+  engine ??= createEngine({});
+  return engine;
+}
+
+/** Opens a slide and its Deep Zoom pyramid; `signal` cancels the open. */
+export async function open(source: Source, signal?: AbortSignal): Promise<OpenSlide> {
+  const e = await setup();
+  const slide = await e.open(source, { signal });
+  try {
+    const deepZoom = await slide.deepZoom({}, { signal });
+    const info = slide.info;
+    return {
+      slide,
+      deepZoom,
+      format: info.properties["openslide.vendor"] ?? info.flavor,
+      workers: e.workers,
+      close: () => slide.close(),
+    };
+  } catch (error) {
+    slide.close();
+    throw error;
+  }
 }
 
 /** A file and its path relative to what the user picked or dropped. */
@@ -85,8 +113,8 @@ export async function manifestSource(url: string, signal?: AbortSignal): Promise
 }
 
 /** The slide's resolution in µm per pixel, or null when it does not say. */
-export function micronsPerPixel(slide: Slide): number | null {
-  const v = Number(slide.properties["openslide.mpp-x"]);
+export function micronsPerPixel(slide: OpenSlide): number | null {
+  const v = Number(slide.slide.info.properties["openslide.mpp-x"]);
   return v > 0 && Number.isFinite(v) ? v : null;
 }
 

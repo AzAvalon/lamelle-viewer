@@ -1,11 +1,10 @@
 <script setup lang="ts">
 // What the slide says about itself: format, size, resolution, levels and its associated images
 // (label, macro, thumbnail...). Its properties are in PropertiesPanel.
-import type { Slide } from "lamelle";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { isAbort, micronsPerPixel } from "../lib/slide";
+import { isAbort, micronsPerPixel, type OpenSlide } from "../lib/slide";
 
-const props = defineProps<{ slide: Slide }>();
+const props = defineProps<{ slide: OpenSlide }>();
 
 interface Associated {
   name: string;
@@ -19,15 +18,16 @@ let abort: AbortController | null = null;
 
 const rows = computed(() => {
   const s = props.slide;
-  const l0 = s.levels[0];
+  const { levels, properties } = s.slide.info;
+  const l0 = levels[0];
   const mpp = micronsPerPixel(s);
-  const objective = s.properties["openslide.objective-power"];
+  const objective = properties["openslide.objective-power"];
   return [
     ["Format", s.format],
     ["Size", `${l0.width.toLocaleString()} × ${l0.height.toLocaleString()} px`],
     ["Resolution", mpp ? `${mpp.toFixed(4)} µm/px` : "unknown"],
     ["Objective", objective ? `${objective}×` : "unknown"],
-    ["Levels", s.levels.map((l) => `${l.width}×${l.height}`).join(", ")],
+    ["Levels", levels.map((l) => `${l.width}×${l.height}`).join(", ")],
     ["Workers", String(s.workers)],
   ];
 });
@@ -37,14 +37,14 @@ function release(): void {
   associated.value = [];
 }
 
-async function load(slide: Slide): Promise<void> {
+async function load(slide: OpenSlide): Promise<void> {
   abort?.abort();
   abort = new AbortController();
   const { signal } = abort;
   release();
-  for (const name of slide.associatedImages) {
+  for (const { name } of slide.slide.info.associated) {
     try {
-      const { image } = await slide.associatedImage(name, { signal });
+      const image = await slide.slide.readAssociated(name, { signal });
       const canvas = new OffscreenCanvas(image.width, image.height);
       canvas.getContext("2d")?.drawImage(image, 0, 0);
       const blob = await canvas.convertToBlob();

@@ -1,13 +1,12 @@
 <script setup lang="ts">
 // The slide's thumbnail with the visible part outlined; a click centres the view there.
-import type { Slide } from "lamelle";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { topLevel } from "../lib/deepzoom";
-import { isAbort } from "../lib/slide";
+import { isAbort, type OpenSlide } from "../lib/slide";
 import type { View } from "./SlideViewer.vue";
 
 const SIZE = 180;
-const props = defineProps<{ slide: Slide; view: View }>();
+const props = defineProps<{ slide: OpenSlide; view: View }>();
 const emit = defineEmits<{ pan: [number, number] }>();
 
 const canvas = ref<HTMLCanvasElement>();
@@ -30,12 +29,12 @@ const outline = computed(() => {
   };
 });
 
-async function draw(slide: Slide): Promise<void> {
+async function draw(slide: OpenSlide): Promise<void> {
   abort?.abort();
   abort = new AbortController();
   size.value = [0, 0];
   try {
-    const { image } = await slide.thumbnail(SIZE, { signal: abort.signal });
+    const image = await slide.slide.thumbnail(SIZE, { signal: abort.signal });
     const el = canvas.value;
     if (!el) return image.close();
     el.width = image.width;

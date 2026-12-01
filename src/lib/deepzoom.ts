@@ -4,7 +4,10 @@
 // resolution, -1 at half, and so on; a tile at zoom z covers tileSize * 2^-z world units. Deep
 // Zoom numbers its levels the other way: the last level is the full resolution, level 0 is 1 x 1.
 
-import type { DeepZoom } from "lamelle";
+import type { DeepZoom as Pyramid } from "lamelle";
+
+/** The geometry of a Deep Zoom pyramid: what these functions need of lamelle's `DeepZoom`. */
+export type DeepZoom = Pick<Pyramid, "levels" | "tiles" | "tileSize" | "overlap">;
 
 export interface TileRef {
   level: number;

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // The slide's properties, as its reader gives them: one row each, long values cut.
-import type { Slide } from "lamelle";
+import type { OpenSlide } from "../lib/slide";
 import { computed } from "vue";
 
-const props = defineProps<{ slide: Slide }>();
+const props = defineProps<{ slide: OpenSlide }>();
 
 const properties = computed(() =>
-  Object.entries(props.slide.properties).map(([k, v]) => [
+  Object.entries(props.slide.slide.info.properties).map(([k, v]) => [
     k,
     v.length > 200 ? `${v.slice(0, 200)}…` : v,
   ]),

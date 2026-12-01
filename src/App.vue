@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The page: the open panel and the slide's information on the left, the slide in the middle, the
 // slide's properties on the right.
-import type { Slide, Source } from "lamelle";
+import type { Source } from "lamelle";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import InfoPanel from "./components/InfoPanel.vue";
 import Minimap from "./components/Minimap.vue";
@@ -18,10 +18,11 @@ import {
   manifestSource,
   micronsPerPixel,
   open,
+  type OpenSlide,
   type PickedFile,
 } from "./lib/slide";
 
-const slide = shallowRef<Slide | null>(null);
+const slide = shallowRef<OpenSlide | null>(null);
 const status = ref("Open a slide: files, a folder or a URL.");
 const failed = ref(false);
 const busy = ref(false);

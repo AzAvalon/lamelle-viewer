@@ -1,6 +1,5 @@
-import type { DeepZoom } from "lamelle";
 import { describe, expect, it } from "vitest";
-import { fitZoom, tileBounds, tileRef, topLevel } from "../src/lib/deepzoom";
+import { type DeepZoom, fitZoom, tileBounds, tileRef, topLevel } from "../src/lib/deepzoom";
 
 // a 1000 x 600 slide, tiles of 254 with an overlap of 1: levels down to 1 x 1
 function deepZoom(width: number, height: number, tileSize = 254, overlap = 1): DeepZoom {
@@ -15,7 +14,7 @@ function deepZoom(width: number, height: number, tileSize = 254, overlap = 1): D
     Math.ceil(lw / tileSize),
     Math.ceil(lh / tileSize),
   ]) as Array<[number, number]>;
-  return { tileSize, overlap, limitBounds: false, composedLevels: false, levels, tiles };
+  return { tileSize, overlap, levels, tiles };
 }
 
 describe("tileRef", () => {

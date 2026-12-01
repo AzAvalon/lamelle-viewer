@@ -50,11 +50,12 @@ Other commands: `pnpm build` (the site in `dist/`), `pnpm preview`, `pnpm test`,
 
 ## How it works
 
-- `src/lib/slide.ts` opens a slide with lamelle (`openSlide`). lamelle reads it in a few Web
-  Workers, so the page stays responsive.
+- `src/lib/slide.ts` starts one lamelle engine (`createEngine`) and opens a slide with it
+  (`engine.open`), with its Deep Zoom pyramid (`slide.deepZoom()`). lamelle reads it in a few
+  Web Workers, so the page stays responsive.
 - `src/components/SlideViewer.vue` shows the slide with deck.gl. An `OrthographicView` has one
   world unit per pixel of the slide at full resolution. A `TileLayer` asks lamelle for the Deep
-  Zoom tiles it needs (`slide.tile`) and draws each one with a `BitmapLayer`. When deck.gl no
+  Zoom tiles it needs (`deepZoom.tile`) and draws each one with a `BitmapLayer`. When deck.gl no
   longer needs a tile, it aborts the request, and lamelle drops the read.
 - `src/lib/deepzoom.ts` maps deck.gl's tiles to Deep Zoom's levels and places each tile, its
   overlap included.

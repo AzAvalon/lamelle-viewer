@@ -34,7 +34,7 @@ async function draw(slide: OpenSlide): Promise<void> {
   abort = new AbortController();
   size.value = [0, 0];
   try {
-    const image = await slide.slide.thumbnail(SIZE, { signal: abort.signal });
+    const image = await slide.slide.thumbnail(SIZE, SIZE, { signal: abort.signal });
     const el = canvas.value;
     if (!el) return image.close();
     el.width = image.width;

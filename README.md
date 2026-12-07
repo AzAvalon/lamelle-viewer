@@ -32,7 +32,7 @@ lamelle is not on npm yet. Build its browser package in a lamelle checkout, then
 
 ```sh
 # in a lamelle checkout (needs Rust, the wasm32-unknown-unknown target, wasm-bindgen-cli, clang)
-make wasm
+make wasm-build
 node lamelle-wasm/npm/pack.mjs          # writes target/npm/lamelle
 
 # here

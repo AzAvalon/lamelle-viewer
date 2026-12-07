@@ -5,7 +5,7 @@
 //   node scripts/lamelle-local.mjs [DIR]
 //
 // DIR defaults to $LAMELLE_DIR, else ../lamelle/target/npm/lamelle. Build it in a lamelle
-// checkout with `make wasm` then `node lamelle-wasm/npm/pack.mjs`.
+// checkout with `make wasm-build` then `node lamelle-wasm/npm/pack.mjs`.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -22,7 +22,9 @@ if (
   !fs.existsSync(path.join(from, "lamelle.js"))
 ) {
   console.error(`lamelle-local: no lamelle package in ${from}`);
-  console.error("Build it in a lamelle checkout: make wasm && node lamelle-wasm/npm/pack.mjs");
+  console.error(
+    "Build it in a lamelle checkout: make wasm-build && node lamelle-wasm/npm/pack.mjs",
+  );
   process.exit(1);
 }
 

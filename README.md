@@ -28,22 +28,12 @@ Scroll or pinch to zoom, drag to pan. Click the overview in the corner to jump t
 
 You need Node 24 and pnpm (`corepack enable`).
 
-lamelle is not on npm yet. Build its browser package in a lamelle checkout, then copy it here:
-
 ```sh
-# in a lamelle checkout (needs Rust, the wasm32-unknown-unknown target, wasm-bindgen-cli, clang)
-make wasm-build
-node lamelle-wasm/npm/pack.mjs          # writes target/npm/lamelle
-
-# here
-pnpm lamelle:local ../lamelle/target/npm/lamelle
 pnpm install
 pnpm dev
 ```
 
-`pnpm lamelle:local` copies the package to `.lamelle/`, which `package.json` points to. Once
-lamelle is on npm, `package.json` depends on its version instead, and `.lamelle/`,
-`.lamelle-ref`, `scripts/lamelle-local.mjs` and `.github/actions/lamelle` go.
+The viewer uses [lamelle from npm](https://www.npmjs.com/package/lamelle).
 
 Other commands: `pnpm build` (the site in `dist/`), `pnpm preview`, `pnpm test`, `pnpm lint`,
 `pnpm type-check`, `pnpm format`.
@@ -65,9 +55,6 @@ Other commands: `pnpm build` (the site in `dist/`), `pnpm preview`, `pnpm test`,
 ## Deploy
 
 `pages.yml` builds the site on every pull request and deploys it to GitHub Pages from `main`.
-Until lamelle is on npm, CI builds lamelle's package from
-[AzAvalon/lamelle](https://github.com/AzAvalon/lamelle) at the commit in `.lamelle-ref`
-(`.github/actions/lamelle`).
 
 `ci.yml` runs the pre-commit hooks, the linter, the type check and the unit tests.
 `release.yml` runs semantic-release on `main`: a tag and a GitHub release with notes.

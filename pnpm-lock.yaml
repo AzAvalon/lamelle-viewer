@@ -42,8 +42,8 @@ importers:
         specifier: ~9.4.0
         version: 9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))
       lamelle:
-        specifier: link:.lamelle
-        version: link:.lamelle
+        specifier: ^0.1.0
+        version: 0.1.0
       vue:
         specifier: ^3.5.45
         version: 3.5.45(typescript@6.0.3)
@@ -1113,6 +1113,9 @@ packages:
 
   ktx-parse@0.7.1:
     resolution: {integrity: sha512-FeA3g56ksdFNwjXJJsc1CCc7co+AJYDp6ipIp878zZ2bU8kWROatLYf39TQEd4/XRSUvBXovQ8gaVKWPXsCLEQ==}
+
+  lamelle@0.1.0:
+    resolution: {integrity: sha512-x8OIxiK842k8hX1jXblCXWvwX/ebV97hOHnhjk97aC86jPel4En1umzLj/YcU47TALRDAY+hwaP0d+9/2AYhwg==}
 
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
@@ -2782,6 +2785,8 @@ snapshots:
       '@keyv/serialize': 1.1.1
 
   ktx-parse@0.7.1: {}
+
+  lamelle@0.1.0: {}
 
   levn@0.4.1:
     dependencies:

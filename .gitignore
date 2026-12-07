@@ -1,8 +1,5 @@
 node_modules/
 dist/
 coverage/
-# the locally built lamelle package (scripts/lamelle-local.mjs), until lamelle is on npm
-.lamelle/
 *.log
 .DS_Store
-.lamelle-src/

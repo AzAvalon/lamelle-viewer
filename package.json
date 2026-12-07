@@ -17,8 +17,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
-    "lamelle:local": "node scripts/lamelle-local.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
     "@deck.gl/core": "~9.4.1",
@@ -32,7 +31,7 @@
     "@loaders.gl/core": "^4.4.3",
     "@luma.gl/core": "~9.4.0",
     "@luma.gl/engine": "~9.4.0",
-    "lamelle": "link:.lamelle",
+    "lamelle": "^0.1.0",
     "vue": "^3.5.45"
   },
   "devDependencies": {

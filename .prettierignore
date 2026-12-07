@@ -1,5 +1,3 @@
 dist/
-.lamelle/
 pnpm-lock.yaml
 CHANGELOG.md
-.lamelle-src/

@@ -5,7 +5,7 @@ from a URL, and nothing is uploaded: the slide is read where it is.
 
 It is built with [Vue](https://vuejs.org/) and [deck.gl](https://deck.gl/). The slides are read
 by [lamelle](https://github.com/AzAvalon/lamelle), compiled to WebAssembly. lamelle reads every
-format it supports: Aperio SVS, Hamamatsu NDPI, MIRAX, DICOM, Philips, Zeiss CZI and more.
+format it supports: Aperio SVS, Hamamatsu NDPI, MIRAX, DICOM, Philips, Zeiss CZI, KFBio and more.
 
 The site: https://azavalon.github.io/lamelle-viewer/
 

@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/AzAvalon/lamelle-viewer/compare/1.0.0...1.1.0) (2026-12-15)
+
+### Features
+
+* **deps:** update lamelle to 0.2.0 ([#2](https://github.com/AzAvalon/lamelle-viewer/issues/2)) ([42d4849](https://github.com/AzAvalon/lamelle-viewer/commit/42d484934160e49d941d341a11b5ff0123e3362c))
+
 ## 1.0.0 (2026-12-07)
 
 ### Features

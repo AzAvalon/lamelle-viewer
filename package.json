@@ -5,7 +5,7 @@
   "description": "Whole-slide image viewer in the browser: Vue, deck.gl and lamelle (WebAssembly)",
   "license": "MIT OR Apache-2.0",
   "type": "module",
-  "packageManager": "pnpm@11.28.12",
+  "packageManager": "pnpm@11.29.1",
   "engines": {
     "node": ">=22.12"
   },
@@ -31,7 +31,7 @@
     "@loaders.gl/core": "^4.4.3",
     "@luma.gl/core": "~9.4.0",
     "@luma.gl/engine": "~9.4.0",
-    "lamelle": "^0.2.0",
+    "lamelle": "^0.3.0",
     "vue": "^3.5.45"
   },
   "devDependencies": {

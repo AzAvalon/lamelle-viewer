@@ -17,6 +17,9 @@ export interface OpenSlide {
   close(): void;
 }
 
+/** The side of a Deep Zoom tile, in pixels. */
+const TILE_SIZE = 254;
+
 let engine: Promise<Engine> | null = null;
 
 /** lamelle's engine, started once: its defaults (workers from cores, memory from the device's). */
@@ -30,7 +33,7 @@ export async function open(source: Source, signal?: AbortSignal): Promise<OpenSl
   const e = await setup();
   const slide = await e.open(source, { signal });
   try {
-    const deepZoom = await slide.deepZoom({}, { signal });
+    const deepZoom = await slide.deepZoom({ tileSize: TILE_SIZE }, { signal });
     const info = slide.info;
     return {
       slide,

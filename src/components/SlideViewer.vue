@@ -113,6 +113,8 @@ defineExpose({ panTo });
 onMounted(() => {
   deck = new Deck<OrthographicView>({
     parent: container.value,
+    // deck.gl prefers WebGPU: stay on WebGL2, which every browser has
+    deviceProps: { type: "webgl" },
     views: new OrthographicView({ id: "slide", flipY: true }),
     controller: { scrollZoom: { speed: 0.01, smooth: true }, inertia: 300 },
     initialViewState: fit(props.slide),

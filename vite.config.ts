@@ -10,6 +10,6 @@ export default defineConfig({
   optimizeDeps: { exclude: ["lamelle"] },
   worker: { format: "es" },
   // deck.gl is most of the main chunk
-  build: { target: "es2022", sourcemap: true, chunkSizeWarningLimit: 1200 },
+  build: { target: "es2022", sourcemap: true, chunkSizeWarningLimit: 1800 },
   test: { include: ["tests/**/*.test.ts"], environment: "node" },
 });

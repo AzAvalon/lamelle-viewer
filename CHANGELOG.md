@@ -1,3 +1,13 @@
+## [1.2.0](https://github.com/AzAvalon/lamelle-viewer/compare/1.1.0...1.2.0) (2026-12-31)
+
+### Features
+
+* **deps:** update lamelle to 0.4.1 ([c0d2ee6](https://github.com/AzAvalon/lamelle-viewer/commit/c0d2ee6f03c7d05629c72679938a574b36af9da6))
+
+### Bug Fixes
+
+* **deps:** update the JS dependencies, major versions included ([a4e94c9](https://github.com/AzAvalon/lamelle-viewer/commit/a4e94c94e6292574d822ed9606ae7b3f1e0dedb5))
+
 ## [1.1.0](https://github.com/AzAvalon/lamelle-viewer/compare/1.0.0...1.1.0) (2026-12-15)
 
 ### Features

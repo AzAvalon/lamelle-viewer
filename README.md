@@ -26,7 +26,7 @@ Scroll or pinch to zoom, drag to pan. Click the overview in the corner to jump t
 
 ## Run it locally
 
-You need Node 24 and pnpm (`corepack enable`).
+You need Node 26 and pnpm (`npm install -g pnpm`: Node no longer ships corepack).
 
 ```sh
 pnpm install

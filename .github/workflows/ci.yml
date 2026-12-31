@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   pre-commit:
-    uses: AzAvalon/workflows/.github/workflows/_pre_commit.yml@9a2c87a7662f80f46d9be42f8aae647e010e45ea # 0.6.0
+    uses: AzAvalon/workflows/.github/workflows/_pre_commit.yml@620de4f4982262d60ad9a7a4ee61db3f1a65fab8 # 0.6.1
     permissions:
       contents: read
     with:
